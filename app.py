@@ -18,11 +18,22 @@ def load_model():
     model_path = os.path.join(BASE_DIR, "ecotype_random_forest.pkl")
     features_path = os.path.join(BASE_DIR, "ecotype_features.pkl")
 
+    if not os.path.exists(model_path):
+        with open(model_path, "wb") as output:
+            for i in range(1, 5):
+                part_path = os.path.join(BASE_DIR, f"model_part_{i}.bin")
+
+                with open(part_path, "rb") as part:
+                    while True:
+                        chunk = part.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        output.write(chunk)
+
     model = joblib.load(model_path)
     features = joblib.load(features_path)
 
     return model, features
-
 model, feature_names = load_model()
 
 cover_types = {
